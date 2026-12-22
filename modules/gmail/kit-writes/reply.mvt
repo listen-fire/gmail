@@ -1,0 +1,9 @@
+mail = connect `@lf/gmail` using kit_test
+
+function reply(run: <manual-[:Invocations]->>) {
+  asked = only(mail-[m:Messages WHERE m.Subject == "Q3 question"]->)
+  if (asked == null) { fail("no message 'Q3 question'") }
+  write asked-[:Replies]-> { Body: "Looking now." }
+}
+
+listen to manual-[:Invocations]-> fire reply
